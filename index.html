@@ -1,0 +1,141 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>作品播放量观测台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">播</div>
+          <div>
+            <strong>作品播放量观测</strong>
+            <span>授权账号数据看板</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="active" href="#monitor">观测台</a>
+          <a href="#settings">授权配置</a>
+          <a href="#guide">接入说明</a>
+        </nav>
+
+        <section id="settings" class="settings-card">
+          <div class="section-head">
+            <h2>授权配置</h2>
+            <span id="authBadge" class="pill muted">未配置</span>
+          </div>
+
+          <label>
+            access_token
+            <input id="accessToken" type="password" autocomplete="off" placeholder="授权后获得的 access_token" />
+          </label>
+
+          <label>
+            open_id
+            <input id="openId" autocomplete="off" placeholder="授权后获得的 open_id" />
+          </label>
+
+          <label>
+            后端地址
+            <input id="backendBase" autocomplete="off" placeholder="例如 https://你的后端域名.onrender.com" />
+          </label>
+
+          <div class="two-col">
+            <label>
+              查询范围
+              <select id="dateType">
+                <option value="1">近 7 天</option>
+                <option value="15">近 15 天</option>
+              </select>
+            </label>
+
+            <label>
+              自动刷新
+              <select id="refreshMinutes">
+                <option value="0">关闭</option>
+                <option value="5">5 分钟</option>
+                <option value="15">15 分钟</option>
+                <option value="30">30 分钟</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="switch-row">
+            <input id="demoMode" type="checkbox" />
+            <span>演示模式</span>
+          </label>
+
+          <button id="saveSettingsBtn" class="button secondary" type="button">保存配置</button>
+        </section>
+      </aside>
+
+      <section id="monitor" class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Official API Ready</p>
+            <h1>粘贴作品链接，观测播放量</h1>
+            <p class="subtitle">支持多个授权账号的作品链接管理。当前可先用演示模式验证流程，接口开通后切换为真实查询。</p>
+          </div>
+          <div class="top-actions">
+            <button id="sampleBtn" class="button ghost" type="button">填入示例</button>
+            <button id="checkAllBtn" class="button primary" type="button">刷新全部</button>
+          </div>
+        </header>
+
+        <section class="summary-grid">
+          <article class="summary-card">
+            <span>监测作品</span>
+            <strong id="videoCount">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>查询成功</span>
+            <strong id="successCount">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>累计播放</span>
+            <strong id="playTotal">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>最近状态</span>
+            <strong id="lastStatus">待查询</strong>
+          </article>
+        </section>
+
+        <form id="addForm" class="link-form">
+          <label>
+            作品名称
+            <input id="videoTitle" maxlength="40" placeholder="可选，例如：7月5日达人视频" />
+          </label>
+          <label class="url-input">
+            抖音作品链接
+            <input id="douyinUrl" placeholder="粘贴抖音作品链接，例如 https://www.douyin.com/video/..." required />
+          </label>
+          <button class="button primary" type="submit">添加观测</button>
+        </form>
+
+        <section class="notice-line">
+          <strong>真实数据条件：</strong>
+          小程序审核发布后，开通“用户数据能力”，并让素人账号授权；平台只能查询授权账号本人的作品数据。
+        </section>
+
+        <section id="cards" class="card-grid" aria-live="polite"></section>
+
+        <section id="guide" class="guide">
+          <h2>接入说明</h2>
+          <div class="steps">
+            <div><span>1</span>小程序过审并发布</div>
+            <div><span>2</span>申请用户数据能力</div>
+            <div><span>3</span>素人账号授权</div>
+            <div><span>4</span>粘贴作品链接观测</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
